@@ -1,0 +1,344 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage{amsmath,amsthm,newtxtext,newtxmath}
+\usepackage[scaled=.93]{helvet}
+\usepackage{xcolor,fancyhdr,microtype,booktabs}
+\definecolor{ink}{HTML}{16304A}\definecolor{green}{HTML}{00685E}
+\usepackage[colorlinks,urlcolor=green,linkcolor=green,citecolor=green,
+pdftitle={Balanced rolling loops},pdfauthor={Xinglang Zhang and Zhiqing Cui}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{green}MECHANICS \quad / \quad ROLLING WITHOUT TWIST}
+\fancyhead[R]{\sffamily\small\color{ink}Zhang and Cui \quad / \quad 26 December 2026}
+\fancyfoot[R]{\sffamily\color{green}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}\raggedbottom
+\newcommand{\page}[1]{\clearpage{\LARGE\bfseries\color{ink}#1\par}\medskip}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{green}#1\par}}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\DeclareMathOperator{\erf}{erf}\DeclareMathOperator{\erfc}{erfc}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\cn}{\operatorname{cn}}
+\newcommand{\sn}{\operatorname{sn}}
+\newcommand{\dn}{\operatorname{dn}}
+{\Huge\bfseries\color{ink}Balanced rolling loops and a half-turn\\[1pt]insensitive to radius error\par}
+\medskip
+{\large Xinglang Zhang (Independent Researcher) and Zhiqing Cui (HKUST)}
+\par Equal contributions. Research note for review, 26 December 2026.
+
+\subt{Can a shortest robust loop have point symmetry?}
+Roll a sphere around a closed planar track of zero signed area, without slip or twist. Require the net rotation angle to be a half-turn and to change only to second order under a small radius error. The rotation axis may vary.
+
+Let $L_{\rm all}$ be the shortest such length in units of the nominal radius. Let $L_{\rm sym}$ require in addition that the velocity history by arclength reads the same backward as forward. The resulting track has point symmetry through its initial position. Is $L_{\rm all}=L_{\rm sym}$?
+
+We submit the bounds
+\[
+ \boxed{11.55969<L_{\rm all}\le L_{\rm sym}<15.24868}
+\]
+and an exact comparison result for the same problem without robustness. The ordinary minimum is $10.939958456\ldots$, attained by a figure-eight elastica. The proof gives the sharp angle bound up to that first half-turn. For the robust problem we use this bound at a shorter length and certify an eleven-segment symmetric track.
+
+\begin{center}
+\includegraphics[width=.99\linewidth]{tracks.png}
+\end{center}
+The dark points mark the start and finish. Coordinates are rotated by a fixed right angle from the physical velocity convention. Panel C shows the error in the principal rotation angle. The robust example allows a first-order change of axis.
+
+\page{1 \quad Shape, area and rotation}
+Use a plane coordinate system rotated through a right angle so that its velocity gives the angular velocity axis. In these coordinates $x(s)=\int_0^s u(v)\dd v$, $0\le s\le1$. Write $J(a,b)=(-b,a)$ and embed planar vectors horizontally in three dimensions. A scaled shape has physical center projection $T Jx$ and orientation
+\[
+ R'(s)=R(s)[T u(s)]_\times,\qquad R(0)=I,\qquad
+ [a]_\times b=a\times b.
+\]
+Indeed the horizontal angular velocity of a rolling unit sphere is the positive right-angle rotation of the physical planar velocity. Passing to the world-to-body matrix reverses this sign, giving the equation above. At radius $1/\rho$ replace $T$ by $\rho T$. The nominal radius is one.
+
+Use $u\in L^2([0,1],\R^2)$ with
+\[
+ \int_0^1u=0,\qquad
+ \mathcal A=\tfrac12\int_0^1 Jx\cdot u\dd s=0,\qquad
+ \int_0^1 |u|^2\dd s\le1 .
+\]
+The first two conditions enforce closure and zero signed area. The last bounds length by $T$. All rectifiable tracks of length at most $T$ have such a parametrization by constant speed. Positions and areas scale in the usual way. Reparametrization does not affect the rotation at any radius.
+
+Let $f(T)$ be the scalar part of the final unit quaternion lifted from the identity, using $Q'=Q(0,Tu)/2$ and Hamilton multiplication. The principal rotation angle is $2\arccos|f(T)|$. An ordinary half-turn has $f(T)=0$. At a half-turn, the angular error is $O((\rho-1)^2)$ precisely when $f'(T)=0$ as well, since the error is $2\arcsin|f(\rho T)|$ and $T>0$. The lifted solution is analytic in the scale by successive integration of its linear equation.
+
+\subt{Symmetry restriction}
+Allow a choice of initial point around the closed path and require $u(1-s)=u(s)$ almost everywhere. Then $x(1-s)=-x(s)$ and the signed area vanishes automatically for a closed path. The cyclic choice is harmless since cyclic shifts conjugate the final quaternion at every scale and preserve its scalar part.
+
+\page{2 \quad Existence and the ordinary comparison theorem}
+Both robust minima exist once a finite trial is available. Indeed a minimizing sequence can be parametrized on $[0,1]$ at constant speed. Use weak compactness of the unit ball in $L^2$ and take the length scales converging. Positions, quaternions and their first scale derivatives converge uniformly after subselection. To see this, the equations give uniform bounds and $1/2$-Hölder estimates by Cauchy--Schwarz and Gronwall, and integration of a uniformly converging factor against weakly converging velocities passes to the limit. The area passes to the limit in the same way. The velocity symmetry is weakly closed. Reparametrizing a symmetric curve by arclength preserves this symmetry, as the speeds at reflected times agree. Thus both problems attain their infima. A zero length cannot give a half-turn.
+
+\subt{Sharp ordinary angle}
+Write $K(m),E(m)$ for the integrals on $[0,\pi/2]$ of $(1-m\sin^2 t)^{-1/2}$ and $(1-m\sin^2 t)^{1/2}$, respectively. Let
+\[
+ 2E(m)=K(m),\qquad \omega=4K(m),\quad
+ U=2(2m-1)\omega^2,\quad B=\omega^4 .
+\]
+There is a unique such $m\in(0,1)$ by strict monotonicity and the endpoint limits. Define
+\[
+ \beta_8(T)=\int_0^T
+        \frac{z^2\dd z}{\sqrt{z^4+Uz^2+B}},\qquad
+ \beta_8(T_0)=\pi .
+\]
+We prove that the largest lifted angle $2\arccos f(T)$ with the constraints of Section 1 is $\beta_8(T)$ for $0\le T\le T_0$. An attaining shape has unit speed and signed curvature
+\[
+ k(s)=2\omega\sqrt m\,\cn(\omega s\mid m).
+\]
+It admits the velocity symmetry after a cyclic shift. Numerical enclosures give $10.93995845<T_0<10.93995846$.
+
+The proof below obtains a curvature equation for optimizers, rules out a nonzero area multiplier at zero turning number, then compares all other turning numbers by Fourier inequalities.
+
+\page{3 \quad A periodic curvature equation}
+Let $M(T)$ be the maximum lifted angle. It exists by Section 2 and is continuous in $T$ by compactness and continuous dependence. Consider a maximizer when $0<M(T)<\pi$. Write $n_0$ for the unit rotation axis in the final quaternion and $n(s)=R(s)^{\mathsf T}n_0$. Then
+\[
+ n'=-T u\times n,\qquad n(1)=n(0)=n_0 .
+\]
+The first variation of the lifted angle is $T\int n_h\cdot\delta u$, where subscript $h$ projects horizontally. Indeed $\delta R(1)R(1)^{-1}$ is the skew matrix of $T\int R(s)\delta u(s)\dd s$, and projection on the final axis gives the angular variation, also directly from the quaternion product.
+
+The gradients of closure and area span the constant vectors and $Jx$, the latter by integration by parts at a closed path. They are independent since $x$ is nonconstant. The gradient of half the squared norm is $u$. If it lay in this span, $x'=a+bJx$ would be straight or circular. Closure and zero area then allow only zero motion. Thus the multiplier rule applies, including on the norm boundary.
+
+\subt{Why the norm multiplier is nonzero}
+If it vanished, $Tn_h=a+bJx$ for constants $a,b$. Since $n_h'=Tn_z Ju$, the vertical component $n_z$ equals $b/T^2$ wherever $u\ne0$, almost everywhere. Its derivative is zero almost everywhere on that level set by absolute continuity, and also where $u=0$. Thus $n_z$ is constant and $u$ is parallel to $n_h$ by the vertical equation. The horizontal vector has constant nonzero length, since a purely vertical $n$ would force $u=0$. Write $u=g n_h$. The horizontal vector turns at rate $Tn_zg$, so the motion is a straight or circular trajectory run with signed parameter $\int g$. Closure and zero signed area force the net parameter change to vanish. The rotation then retraces to the identity as well by the same reparametrization, a contradiction.
+
+The norm constraint is therefore active. After rescaling the costate one has
+\[
+ u=p+Tq_h,\quad p=a+bJx,\qquad q'=-Tu\times q,\quad q(1)=q(0).
+\]
+The right sides give smooth representatives. Thus $u'=(b+T^2 q_z)Ju$, so the speed is constant and equals one, and the tangent is periodic.
+\page{4 \quad The shape controls rotation at every scale}
+Write $\av g=\int_0^1g(s)\dd s$. For curvature $k=b+T^2 q_z$ the relation $q_z'=-Tq_h\cdot Ju$ gives $k'=T^2p\cdot Ju$. Differentiating $T^2p\cdot u$ then gives $kk'$. Its mean is zero by closure and zero signed area. Therefore
+\[
+ T^2p=D u+k'Ju,\quad D=k^2/2-\lambda,\qquad
+ \lambda=\av{k^2}/2,\qquad
+ k''+Dk=H,\quad H=T^2b .
+\]
+This is the buckled-ring curvature equation [2,3]. The zero-area constraint fixes $\lambda$. Curvature cannot be constant here, since a line or multiply covered circle cannot satisfy both geometric conditions at speed one.
+
+\subt{An exact angle formula}
+For any such periodic shape, even at a different scale $z>0$, put
+\[
+ W_h=(z^2-D)u-k' Ju,\qquad W_z=zk-H/z .
+\]
+The subscript on $W_z$ denotes the vertical component. Direct differentiation gives $W'=-zu\times W$. Thus $W$ is periodic and its initial value is preserved by the final rotation at scale $z$. Its squared length is constant in $s$ and equals its mean
+\[
+ N(z)^2=z^4+\Var(k)z^2+
+     \av{D^2+(k')^2}+(z\av{k}-H/z)^2,\qquad
+ \Var(k)=\av{k^2}-\av{k}^2 .
+\]
+This is strictly positive. Along the scale parameter the final quaternion therefore has the form
+\[
+ \big(\cos(\beta(z)/2),\ \sin(\beta(z)/2)\, W(0)/N(z)\big).
+\]
+A continuous real lift $\beta$ starting from zero exists because the scalar and the projection on the specified axis lie on a circle, tending to $(1,0)$ in these two coordinates at zero scale. Differentiating this representation and projecting the angular velocity of the final rotation onto the axis as in Section 3 gives
+\[
+ \beta'(z)=\frac{\int_0^1 W_h\cdot u\dd s}{N(z)}
+          =\frac{z^2}{N(z)} .
+\]
+This derivation holds even when the vector part vanishes, by differentiating the lifted circle coordinates. We next bound $N(z)$ from below.
+
+\page{5 \quad A turning lemma for zero-area critical curves}
+Let $j$ be the number of full curvature oscillations in one trip around the curve. We show that if $H\ne0$ then
+\[
+ 0<\left|\int_{\text{one oscillation}}k\dd s\right|<2\pi .
+\]
+In particular the total turning is $2\pi m_0$ with $m_0$ a nonzero integer, and $j\ge2$.
+
+Write the two curvature extremes as $a(b-1)$ and $a(b+1)$ with $a>0$, reflecting the plane if necessary to have $b\ge0$. Here $b$ is a new dimensionless parameter. Use $\xi=k/a$ and time $as$. In this time write a dot for differentiation. The quartic first integral of Section 4 has simple roots at both turning points by uniqueness for the differential equation. Its cubic coefficient is zero, so it factors as
+\[
+ \dot\xi^2=\tfrac14(1-(\xi-b)^2)((\xi+b)^2+c),
+\quad \av{\xi^2}=\tfrac12(1+2b^2-c),\quad
+ H/a^3=b(1+c)/4.
+\]
+The average is still over a full period. These identities follow by expanding the product and using $\lambda=\av{k^2}/2$. The last quadratic factor is strictly positive on the closed oscillation interval.
+
+For $x=\cos\theta$ define $w(x)=((2b+x)^2+c)^{-1/2}$. The normalized time average of functions of $\xi=b+x$ is the average with weight $w(x)\dd\theta$ on $[0,\pi]$. The turning per oscillation is
+\[
+ 4\int_0^\pi (b+\cos\theta)\,w(\cos\theta)\dd\theta .
+\]
+We have $c>0$. Otherwise positivity of the quadratic requires $b>1/2$. Then $w$ is strictly decreasing in $x$, while $x^2+2bx-1/2$ has a single sign change from negative to positive on $[-1,1]$. The latter has unweighted mean zero, so its weighted mean is strictly negative. This contradicts the required mean $-c/2\ge0$.
+
+Thus $H\ne0$ requires $b>0$. The upper turning bound follows by writing $b+x=(2b+x)/2+x/2$. The first product with $w$ is strictly below $1/2$, while $xw$ integrates to a negative number by pairing $x$ with $-x$.
+
+\page{6 \quad Ruling out zero turning when pressure is present}
+We give the sign argument for the remaining lower turning bound. Pair the positive and negative values of $x$ in Section 5, writing $r=|x|$. With
+\[
+ D_0=r^2+4b^2+c,\qquad G=\sqrt{D_0^2-16b^2r^2},
+ \qquad \chi=\frac{4r^2}{D_0+G},
+\]
+the conditional mean of $x$ is $-b\chi$. Put $y=\chi/(2-\chi)$, equivalently
+\[
+ r^2=cy+\frac{4b^2y}{1+y}.
+\]
+Here $0\le\chi<2$, and this gives a strictly increasing change of variable. The conditional mean of $\xi^2$ is $b^2+cy$. Thus the mean constraint in Section 5 becomes $\E y=(1-c)/(2c)$.
+
+\subt{The transformed weight}
+The density of $r$ is proportional to $(w(r)+w(-r))/\sqrt{1-r^2}$. Since the squared numerator is $2(D_0+G)/G^2$, substitution gives a density for $y$ proportional to
+\[
+ \frac1{\sqrt{y(1+(1-c-4b^2)y-cy^2)}} .
+\]
+Write the quadratic as $(1-y/A)(1+y/B)$ with $A,B>0$. Then $AB=1/c$ and $B>1$ by evaluation at $y=-1$. The variable $s=y/A$ now has density proportional to
+\[
+ [s(1-s)(1+v s)]^{-1/2},\qquad 0<s<1,\quad v=A/B,\qquad
+ 2\E s=B-1/A .
+\]
+The last identity is the mean constraint. Algebraic and integral checks appear in \texttt{paired.py}.
+
+\subt{An involution}
+We need $\E\xi=b(2\E[1/(1+As)]-1)>0$. This holds immediately if $A\le1$. Otherwise the density decreases relative to the symmetric arcsine law, so $2\E s<1$ and $1<B<2$. The change $s\mapsto(1-s)/(1+v s)$ preserves the density. Hence
+\[
+ \E\frac1{1+vs}=\frac{1+v\E s}{1+v}
+ =\frac12+\frac{(B-1)(v+1/B)}{2(1+v)} .
+\]
+Replacing $v$ by $Bv=A$ in the left denominator with the measure fixed costs at most $(B-1)/4$ since $t/(1+t)^2\le1/4$ for $t\ge0$. The resulting mean exceeds $1/2$ because $v+2/B>1$. This proves the turning lemma.
+
+\page{7 \quad The zero-pressure case}
+When $H=0$, the factorization of Section 5 and $c>0$ give $b=0$. Thus curvature oscillates symmetrically through zero. All such oscillations of
+$k''+k^3/2-\lambda k=0$ are, up to a shift,
+\[
+ k(s)=2\omega\sqrt m\,\cn(\omega s\mid m),\qquad
+ \lambda=(2m-1)\omega^2,\qquad 1/2<m<1 .
+\]
+For example take $\omega^2=k_{\max}^2/2-\lambda>0$ and $m=k_{\max}^2/(4\omega^2)$. The strict crossing at zero gives $k_{\max}^2>4\lambda$ from the first integral, so $m<1$. The formula follows by the equation $\cn''=(2m-1)\cn-2m\cn^3$ and the initial data at the maximum.
+
+One may define the Jacobi functions by the amplitude $a$ given by
+$x=\int_0^a(1-m\sin^2 t)^{-1/2}\dd t$, with $\sn x=\sin a$, $\cn x=\cos a$ and $\dn x=\sqrt{1-m\sin^2 a}$. In the formulas below their common parameter is $m$. The tangent angle can be chosen as $2\arcsin(\sqrt m\,\sn(\omega s))$. Indeed its derivative is $k$. The tangent components are
+\[
+ u=(1-2m\sn^2(\omega s),\ 2\sqrt m\,\sn(\omega s)\dn(\omega s)).
+\]
+One oscillation has length $4K(m)/\omega$, and $\dn^2$ has period average $E(m)/K(m)$. The second component averages to zero and the first averages to $2E(m)/K(m)-1$. Thus closure forces $2E(m)=K(m)$.
+
+Conversely this parameter gives closure and the required $\lambda=\av{k^2}/2$. Reflection in the parameter about a quarter period preserves the velocity, since $\sn$ is even about its maximum. Taking that point as the start gives $u(1-s)=u(s)$, hence zero signed area. This is the figure-eight loop, possibly traversed repeatedly.
+
+For $j$ oscillations we have $\omega=4jK(m)$. Since $(D^2+(k')^2)'=2k'(Dk+k'')=0$, its constant value is $\omega^4$ by evaluation at a curvature maximum. Consequently $N(z)^2=z^4+j^2Uz^2+j^4B$ with $U,B$ from Section 2.
+\page{8 \quad Comparing the nonzero turning numbers}
+For $H\ne0$ the turning lemma gives $j\ge2$ and $m_0\ne0$. Identify the unit tangent with a complex number and let $u_n$ be its Fourier coefficients in the basis $\exp(2\pi i n s)$. Closure gives $u_0=0$. The numbers $|u_n|^2$ define probabilities on nonzero integers $n$. After reflection take $m_0>0$. By Parseval,
+\[
+ \E n=m_0,\qquad \E(1/n)=0,\qquad
+ 4\pi^2\Var(n)=\Var(k).
+\]
+Indeed $\int\bar u u'=i\int k$ and $\int|u'|^2=\int k^2$. The signed area is $(4\pi)^{-1}\sum_{n\ne0}|u_n|^2/n$ by integrating the tangent once.
+
+Since $(n+1)(n-m_0-1)^2/n\ge0$ on nonzero integers, taking expectations gives $\Var(n)\ge m_0+1$. Thus $\Var(k)\ge8\pi^2$. Wirtinger's inequality on the shorter curvature period gives
+\[
+ \av{(k')^2}\ge(2\pi j)^2\Var(k)\ge128\pi^4 .
+\]
+For $0<z\le11$ we conclude from Section 4 that
+\[
+ N(z)^2\ge z^4+8\pi^2 z^2+128\pi^4
+ >z^4+Uz^2+B.
+\]
+For the strict inequality use $U<113$, $B<7430$, and $128\pi^4>7430+121(113-8\pi^2)$.
+
+\subt{Completing the ordinary comparison}
+For the once-traversed figure eight the exact angle formula gives $M(T)\ge\beta_8(T)$ up to $T_0<11$. Starting at $M(0)=0$, let $T_*$ be the first time $M(T)=\pi$. This exists by continuity and the trial. For $0<T<T_*$ we have $0<M(T)<\pi$, so Sections 3--7 and the preceding bounds apply to any maximizer. The angle formula integrated from zero gives at most $\beta_8(T)$, strictly less for $H\ne0$ or $j>1$. Thus equality holds, and by continuity $T_*=T_0$. This proves the comparison theorem on the entire stated interval.
+
+\page{9 \quad The price of insensitivity to radius}
+The quaternion equation gives a simple uniform bound on the second scale derivative:
+\[
+ |f''(z)|\le \tfrac14\left(\int_0^1 |u(s)|\dd s\right)^2\le1/4
+ \qquad (z\text{ real}).
+\]
+Indeed variation of constants inserts two factors $(0,u)/2$ in time order, with factor two for the derivative. The propagators between them have unit norm. The ordered integral of the product of the speeds is half the square of the length.
+
+For any robust track of length $T$, use normalized arclength as in Section 1. Then $T\ge T_0$ and $f(T)=f'(T)=0$. At any $0<z<T_0$, the sharp ordinary comparison and Taylor's formula imply
+\[
+ \cos(\beta_8(z)/2)\le f(z)\le \frac{(T-z)^2}{8}.
+\]
+In particular
+\[
+ L_{\rm all}\ge 10.36+\sqrt{8\cos(\beta_8(10.36)/2)}
+      >11.55969.
+\]
+The lower bound uses the same shape at two different scales. It applies to arbitrary rectifiable loops in the model, regardless of turning number, self-intersections or corners. The critical curves in Sections 3--8 are used only for the ordinary comparison. A robust minimizer need not obey their curvature equation.
+
+\subt{Enclosures}
+The script \texttt{bounds.py} uses ball arithmetic. Opposite signs of $K-2E$ give the bracket
+\[
+ 0.8261147659849703361<m<0.8261147659849703363 .
+\]
+This yields $112<U<113$ and $7429<B<7430$. Validated complex integration of the formula for $\beta_8$ encloses its values at $10.36$ and the two endpoints of the $T_0$ bracket in Section 2. Square roots in the integral are checked for analyticity on the integration neighborhoods when required. The resulting lower expression at $10.36$ lies in $(11.55969754,11.55969756)$.
+
+A direct numerical calculation also integrates the original $3\times3$ orientation equation for the elliptic tangent and compares the trace with $1+2\cos\beta_8$ at four lengths. This is independent of the exact angle-derivative calculation as a numerical check.
+
+\page{10 \quad A certified robust polygon}
+A sequence of planar vectors $a_1,\ldots,a_N$ gives the displacements along an initial part of the track. Set $b=-\sum a_i$ and append $2b,a_N,\ldots,a_1$. The displacement vectors are in the rotated coordinates of Section 1. This polygon closes, has zero signed area and possesses the required symmetry. The actual length is $2(|b|+\sum |a_i|)$.
+
+At scale factor $\rho$, start with the middle quaternion
+\[
+ (C,V)=(\cos(\rho|b|),\,\sin(\rho|b|) b/|b|).
+\]
+For $i=N,\ldots,1$, sandwich this quaternion by two copies of the quaternion for $a_i$. Put $r=|a_i|$, $e=a_i/r$, $p=e\cdot V$, $c=\cos(\rho r)$, $s=\sin(\rho r)$. The update is
+\[
+ (C,V)\longmapsto
+ (cC-sp,\ V+((c-1)p+sC)e).
+\]
+It follows by Hamilton multiplication, with the normal vector components canceling. In particular the final quaternion vector is horizontal. We need two scalar equations $C=0$, $\partial_\rho C=0$ at $\rho=1$. Recall that the axis is free to vary with radius.
+
+\subt{Five initial vectors}
+The following entries are exact decimals, except that the starred coordinates may each vary by at most $10^{-9}$.
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+$i$ & Horizontal & Vertical in the diagram\\\midrule
+1 & $1.391609188999^*$ & $0$\\
+2 & $0.4735345$ & $0.959994839850^*$\\
+3 & $-0.7898499$ & $1.0949800$\\
+4 & $-1.3499019$ & $0.0246748$\\
+5 & $-0.5187471$ & $-0.9363367$\\
+\bottomrule
+\end{tabular}
+\end{center}
+There is a joint choice of the two coordinates in this box giving both equations exactly. Every length in the box is below $15.24868$. The tabulated center alone is a numerical approximation. The inclusion test on the following page supplies existence.
+
+\page{11 \quad Verifying the track}
+Let $x$ be the two free coordinates, $x_0$ their center, $r=10^{-9}$ and $F=(C,\partial_\rho C)$ at unit scale. Define $M$ as the inverse of the midpoint matrix of an interval evaluation of $F'(x_0)$. The program checks that this matrix is invertible. It encloses the derivatives of both outputs by propagating a pair of coordinate derivatives through the scale-differentiated quaternion recurrence.
+
+With $I$ the closed coordinate box, use the row bounds
+\[
+ |(MF(x_0))_i|+
+ r\sum_j\sup_{x\in I}|(\mathrm{Id}-M F'(x))_{ij}|<r .
+\]
+The script \texttt{track.py} gives bounds below $4\,10^{-13}$ for both rows. Thus $x\mapsto x-MF(x)$ maps the box into itself by the mean value formula. A fixed point exists by Brouwer's theorem and has $F(x)=0$. The interval length check uses the same box.
+
+\subt{Checks and limitations}
+\begin{itemize}
+\item \texttt{track.py} accepts other nondegenerate point-symmetric polygons specified by the first half-list and two adjustable coordinates. It certifies an upper bound for the symmetric problem. A failure may reflect a poor box or insufficient precision.
+\item \texttt{controls.py} rejects 22 incorrect or insufficient records, including a smaller claimed length, a box missing the root and changes in individual coordinates.
+\item \texttt{direct.py} multiplies the full quaternions segment by segment and solves the two equations at high precision. The computed length is $15.24867560703406\ldots$. The derivative of the unit quaternion vector has norm about $3.719$, illustrating that the axis changes to first order.
+\item \texttt{paired.py} checks polynomial identities from the turning lemma. Six numerical comparisons integrate in the original and transformed variables at different parameter choices.
+\end{itemize}
+
+\subt{What remains}
+For a positive answer one must prove that a globally shortest robust loop can be chosen point-symmetric. To disprove equality one could certify a shorter unrestricted track than a rigorous lower bound for all symmetric tracks. Beating the polygon on page 11 would only improve an upper bound. The additional derivative constraint is precisely what prevents us from applying the ordinary comparison's optimizer classification directly.
+\page{12 \quad Literature and model boundaries}
+\begin{enumerate}
+\item A.\ P.\ Mashtakov and A.\ Yu.\ Popov,
+\href{https://arxiv.org/abs/1208.3328v1}{Asymptotics of Maxwell time in the plate-ball problem}. See the no-slip, no-twist kinematics and the ordinary time-optimal problem.
+\item G.\ Bor, M.\ Levi, R.\ Perline and S.\ Tabachnikov,
+\href{https://arxiv.org/abs/1705.06314v3}{Tire tracks and integrable curve evolution}, Section 3.3 and Eq.\ (50), for the buckled-ring equation and the area multiplier.
+\item F.\ Wegner,
+\href{https://arxiv.org/abs/1909.12596v4}{From Elastica to Floating Bodies of Equilibrium}. See the curvature equations and related shapes for elastica under pressure.
+\item Yu.\ L.\ Sachkov,
+\href{https://arxiv.org/abs/2005.13937v1}{Conjugate time in sub-Riemannian problem on Cartan group}. The planar formulation in Section 1 involves area and its moments. It provides a comparison with a different length problem.
+\item H.\ Greener, E.\ Kyoseva and H.\ Suchowski,
+\href{https://arxiv.org/abs/2012.04401v2}{Detuning-modulated universal composite pulses}. This gives related physical motivation for designing rotation sequences robust to control errors. The control class and target here are different.
+\item G.\ Oriolo, M.\ Vendittelli, A.\ Marigo and A.\ Bicchi,
+\href{https://www.centropiaggio.unipi.it/sites/default/files/roll-ICRA03.pdf}{From Nominal to Robust Planning: The Plate-Ball Manipulation System}. This treats radius uncertainty by an iterative planner, whereas our track is fixed in advance.
+\item T.\ E.\ Honein and O.\ M.\ O'Reilly,
+\href{https://doi.org/10.1098/rspa.2023.0684}{Explorations of the holonomy of a rolling sphere}. This studies changes of orientation along closed tracks, including rectangles.
+\end{enumerate}
+
+The related Physics Commons problem
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/691}{PC-90033}
+asks for ordinary cut times of prescribed rolling extremals with fixed position and orientation targets. Its \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/741}{submitted solution} addresses that cut-time question. Here both the zero signed area and the scale derivative are imposed, and any rotation axis is allowed. We have not located the present symmetry comparison or its solution in those sources.
+
+\subt{Interpretation and scope}
+A center track can be programmed once and then used with spheres of slightly different radii. The quantity controlled is the rotation angle. If the axis matters, the vector part of the rotation must also be controlled. The only rolling assumptions are the kinematic no-slip and no-twist constraints. There is no upper acceleration bound, no dissipation model and no requirement of a simple planar path. Signed areas of oppositely traversed regions cancel. This cancellation also removes the second-order area term in the small-scale rotation.
+
+\subt{Credit}
+Xinglang Zhang (Independent Researcher) and Zhiqing Cui (HKUST) contributed equally as proposers, including supervision and computing resources. OpenAI Codex (gpt-6.3-astra high) assisted with research, derivation, checks, computation, graphics and writing. The archive includes code, reproducibility instructions and a selected development record.
+\end{document}

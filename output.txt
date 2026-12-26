@@ -1,0 +1,11 @@
+elliptic parameter, curvature energy and squared force [0.8261147659849703 +/- 3.64e-17] [112.4396097413214 +/- 1.07e-14] [7429.810714374271 +/- 2.15e-13]
+ordinary half-turn length in (10.93995845,10.93995846)
+robust lower bound [11.55969754863 +/- 3.22e-12]
+segments 11 length [15.24867561 +/- 9.55e-9] below 15.24868
+box image errors [3.50e-13 +/- 4.35e-16] [1.56e-13 +/- 3.38e-16]
+22 invalid, perturbed or insufficient trials rejected
+curvature polynomial, pairing, measure factors and involution verified
+six independent weighted integral comparisons within 1e-50
+Hamilton product length 15.24867560703406 axis speed 3.71903565333
+independent critical length 10.939958456003997
+real rotation traces and closure within 1e-10
